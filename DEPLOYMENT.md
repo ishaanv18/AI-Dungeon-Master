@@ -27,13 +27,11 @@ This guide explains how to deploy the AI Dungeon Master to production using Rend
 4. Configure the service:
    - **Name**: `ai-dungeon-backend`
    - **Root Directory**: `backend`
-   - **Environment**: `Java`
-   - **Build Command**: `mvn clean package -DskipTests`
-   - **Start Command**: `java -jar target/*.jar`
+   - **Environment**: **Docker** (important!)
+   - **Dockerfile Path**: `./Dockerfile`
 5. Add Environment Variables:
    - `SPRING_DATA_MONGODB_URI` = Your MongoDB Atlas connection string
    - `GEMINI_API_KEY` = Your Gemini API key
-   - `SERVER_PORT` = `8080`
 6. Click **Create Web Service**
 7. Wait for deployment (5-10 minutes)
 8. Copy your backend URL (e.g., `https://ai-dungeon-backend.onrender.com`)
