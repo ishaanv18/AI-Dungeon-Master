@@ -18,7 +18,14 @@ This guide explains how to deploy the AI Dungeon Master to production using Rend
 2. Create a free cluster
 3. Create a database user with password
 4. Whitelist all IPs (0.0.0.0/0) for Render access
-5. Get your connection string (looks like: `mongodb+srv://username:password@cluster.mongodb.net/aidungeon`)
+5. Get your connection string - **IMPORTANT**: Make sure it includes the database name!
+   
+   **Correct format:**
+   ```
+   mongodb+srv://username:password@cluster.mongodb.net/aidungeon?retryWrites=true&w=majority
+   ```
+   
+   **Note the `/aidungeon` before the `?`** - this is the database name. Without it, the app will crash!
 
 ### Step 2: Deploy to Render
 1. Go to [Render Dashboard](https://dashboard.render.com/)
@@ -79,8 +86,13 @@ This guide explains how to deploy the AI Dungeon Master to production using Rend
 ## Troubleshooting
 
 ### Backend Issues
+- **"Database name must not be empty"**: Your MongoDB URI is missing the database name. It should look like:
+  ```
+  mongodb+srv://user:pass@cluster.mongodb.net/aidungeon?retryWrites=true&w=majority
+  ```
+  The `/aidungeon` part is crucial!
 - **Build fails**: Check Maven logs in Render dashboard
-- **App crashes**: Verify MongoDB connection string is correct
+- **App crashes on startup**: Verify MongoDB connection string is correct and includes database name
 - **API errors**: Check Gemini API key is valid
 
 ### Frontend Issues
