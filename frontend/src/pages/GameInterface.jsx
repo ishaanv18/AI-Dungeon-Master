@@ -73,7 +73,7 @@ const GameInterface = () => {
 
     const fetchStory = async () => {
         try {
-            const res = await fetch(`http://localhost:8080/api/game/${storyId}`);
+            const res = await fetch(`https://ai-dungeon-master-hw1q.onrender.com/api/game/${storyId}`);
             if (res.ok) {
                 const data = await res.json();
                 setStory(data);
@@ -100,7 +100,7 @@ const GameInterface = () => {
         setInputAction('');
 
         try {
-            const res = await fetch(`http://localhost:8080/api/game/${storyId}/turn`, {
+            const res = await fetch(`https://ai-dungeon-master-hw1q.onrender.com/api/game/${storyId}/turn`, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ action: userActionText })

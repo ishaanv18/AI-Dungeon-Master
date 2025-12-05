@@ -32,7 +32,7 @@ const CharacterCreation = () => {
         const userId = "user-" + Math.floor(Math.random() * 10000);
 
         try {
-            const response = await fetch(`http://localhost:8080/api/game/start?userId=${userId}&theme=${formData.theme}&duration=${formData.duration}`, {
+            const response = await fetch(`https://ai-dungeon-master-hw1q.onrender.com/api/game/start?userId=${userId}&theme=${formData.theme}&duration=${formData.duration}`, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({
